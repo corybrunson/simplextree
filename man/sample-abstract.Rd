@@ -57,8 +57,8 @@ with probability \eqn{p_k}.}
 }
 The model of Meshulam and Wallach (2009), generalized from that of Linial
 and Meshulam (2006), is a special case in which \eqn{p_k=1} for \eqn{0\le
-  k\le d-1}; the only parameters are \eqn{n} (\code{n}) and \eqn{p_d}
-(\code{prob}).
+  k\le d-1}; simplices of dimension \eqn{d} (\code{dimension}) are then sampled
+with probability \eqn{p_d} (\code{prob}).
 }
 \examples{
 set.seed(1)

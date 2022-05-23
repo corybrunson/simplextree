@@ -40,8 +40,8 @@
 
 #'   The model of Meshulam and Wallach (2009), generalized from that of Linial
 #'   and Meshulam (2006), is a special case in which \eqn{p_k=1} for \eqn{0\le
-#'   k\le d-1}; the only parameters are \eqn{n} (`n`) and \eqn{p_d}
-#'   (`prob`).
+#'   k\le d-1}; simplices of dimension \eqn{d} (`dimension`) are then sampled
+#'   with probability \eqn{p_d} (`prob`).
 
 #' @template ref-erdos1959
 #' @template ref-linial2006
@@ -98,10 +98,12 @@ sample_abstract <- function(
     inherits(prob, "numeric")
   )
   if (method != "costa_farber") stopifnot(length(prob) == 1L)
-  if (method == "linial_meshulam_wallach") 
-    stopifnot(dimension >= 0L) else
-      if (! is.null(dimension))
-        warning("`dimension` argument unused by `", method, "` method.")
+  if (method == "linial_meshulam_wallach") {
+    stopifnot(! is.null(dimension),  dimension >= 0L)
+  } else {
+    if (! is.null(dimension))
+      warning("`dimension` argument unused by `", method, "` method.")
+  }
   
   ## Transform parameters for the Costa-Farber model
   if (method == "erdos_renyi" || method == "kahle") {
