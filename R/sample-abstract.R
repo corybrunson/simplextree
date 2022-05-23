@@ -106,8 +106,10 @@ sample_abstract <- function(
   }
   
   ## Transform parameters for the Costa-Farber model
-  if (method == "erdos_renyi" || method == "kahle") {
+  if (method == "erdos_renyi") {
     prob <- c(1, prob)
+  } else if (method == "kahle") {
+    prob <- c(1, prob, rep(1, n - 2L))
   } else if (method == "linial_meshulam_wallach") {
     prob <- c(rep(1, dimension), prob)
   }
